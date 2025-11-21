@@ -1,0 +1,21 @@
+name = "cf-ai-memory-chat"
+main = "src/index.ts"
+compatibility_date = "2024-11-20"
+
+# Durable Objects binding for conversation memory
+[[durable_objects.bindings]]
+name = "CONVERSATION_MEMORY"
+class_name = "ConversationMemory"
+
+# Migrations for Durable Objects
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ConversationMemory"]
+
+# Workers AI binding
+[ai]
+binding = "AI"
+
+# Environment variables
+[vars]
+ENVIRONMENT = "production"
